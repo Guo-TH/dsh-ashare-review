@@ -1,6 +1,6 @@
 {
   "name": "dsh-ashare-review",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A股超短线盘中聚焦与盘后15日复盘插件（DeepSeek Harness）",
   "license": "MIT",
   "private": true,
@@ -31,13 +31,26 @@
   },
   "homepage": "https://github.com/Guo-TH/dsh-ashare-review",
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
-      "inject": ["slots"],
-      "external": ["react"]
+      "inject": [
+        "slots"
+      ],
+      "external": [
+        "react"
+      ]
     }
   },
-  "keywords": ["deepseek-harness", "dsh-plugin", "a-share", "quant"],
-  "engines": { "node": ">=22.13.0" }
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "a-share",
+    "quant"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  }
 }

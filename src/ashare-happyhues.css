@@ -1,0 +1,1328 @@
+/* ==========================================================================
+   DSH A-Share Review Plugin — Happy Hues Editorial UI (V2.0)
+   Zero-dependency, strictly scoped under .ashare-hh-root
+   ========================================================================== */
+
+.ashare-hh-root {
+  /* Theme A (Default): Warm Paper & Deep Ink (暖纸蓝墨) */
+  --hh-bg: #fef6e4;
+  --hh-surface: #fffffe;
+  --hh-surface-alt: #f8eed8;
+  --hh-headline: #001858;
+  --hh-paragraph: #172c66;
+  --hh-muted: #5c6b8e;
+  --hh-stroke: #001858;
+  --hh-stroke-soft: rgba(0, 24, 88, 0.16);
+  --hh-shadow-soft: rgba(0, 24, 88, 0.08);
+  --hh-button: #ff8e3c;
+  --hh-button-text: #001858;
+  --hh-secondary: #8bd3dd;
+  --hh-tertiary: #f582ae;
+
+  /* Semantic Colors (A-Share Red Up / Mint Green Down / Amber Warn) */
+  --hh-up: #d92d4f;
+  --hh-up-bg: #ffe4e8;
+  --hh-up-border: rgba(217, 45, 79, 0.35);
+  --hh-down: #0f766e;
+  --hh-down-bg: #d5f5ef;
+  --hh-down-border: rgba(15, 118, 110, 0.35);
+  --hh-warn: #b45309;
+  --hh-warn-bg: #fef0c7;
+  --hh-warn-border: rgba(180, 83, 9, 0.38);
+  --hh-info: #1d4ed8;
+  --hh-info-bg: #e0f2fe;
+  --hh-info-border: rgba(29, 78, 216, 0.28);
+
+  /* Motion System Tokens */
+  --hh-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --hh-ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --hh-dur-fast: 150ms;
+  --hh-dur-base: 260ms;
+  --hh-dur-slow: 420ms;
+
+  /* Typography */
+  --hh-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --hh-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--hh-bg);
+  color: var(--hh-paragraph);
+  font-family: var(--hh-font-sans);
+  font-size: 13.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ashare-hh-root *,
+.ashare-hh-root *::before,
+.ashare-hh-root *::after {
+  box-sizing: border-box;
+}
+
+/* Theme B: Pure Coral (纯净珊瑚 — Classic Happy Hues) */
+.ashare-hh-root[data-theme="pure-coral"] {
+  --hh-bg: #f4effc;
+  --hh-surface: #ffffff;
+  --hh-surface-alt: #ebe3f7;
+  --hh-headline: #1f1235;
+  --hh-paragraph: #2e2545;
+  --hh-muted: #675c7a;
+  --hh-stroke: #1f1235;
+  --hh-stroke-soft: rgba(31, 18, 53, 0.16);
+  --hh-shadow-soft: rgba(31, 18, 53, 0.08);
+  --hh-button: #ff6e6c;
+  --hh-button-text: #1f1235;
+  --hh-secondary: #fbdd74;
+  --hh-tertiary: #a78bfa;
+}
+
+/* Theme C: Soft Gray & Warm Orange (柔灰暖橙) */
+.ashare-hh-root[data-theme="soft-gray"] {
+  --hh-bg: #eff0f3;
+  --hh-surface: #fffffe;
+  --hh-surface-alt: #e4e6eb;
+  --hh-headline: #0d0d0d;
+  --hh-paragraph: #2a2a2a;
+  --hh-muted: #64748b;
+  --hh-stroke: #0d0d0d;
+  --hh-stroke-soft: rgba(13, 13, 13, 0.15);
+  --hh-shadow-soft: rgba(13, 13, 13, 0.07);
+  --hh-button: #ff8e3c;
+  --hh-button-text: #0d0d0d;
+  --hh-secondary: #7dd3fc;
+  --hh-tertiary: #f472b6;
+}
+
+/* Utilities */
+.ashare-hh-root .hh-mono {
+  font-family: var(--hh-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ashare-hh-root .hh-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.ashare-hh-root .hh-tactile {
+  transition: transform var(--hh-dur-fast) var(--hh-ease-snappy),
+              box-shadow var(--hh-dur-fast) var(--hh-ease-snappy),
+              background-color var(--hh-dur-fast) ease,
+              border-color var(--hh-dur-fast) ease;
+}
+
+.ashare-hh-root .hh-tactile:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 3px 3px 0 var(--hh-stroke);
+}
+
+.ashare-hh-root .hh-tactile:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 var(--hh-stroke);
+}
+
+/* Keyframes */
+@keyframes hh-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hh-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hh-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+@keyframes hh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hh-shimmer {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes hh-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ashare-hh-root .hh-stagger {
+  animation: hh-fade-up var(--hh-dur-base) var(--hh-ease-out) both;
+  animation-delay: calc(min(var(--i, 0), 8) * 35ms);
+}
+
+/* ==========================================================================
+   Sticky Header & Sliding Pill Navigation
+   ========================================================================== */
+.ashare-hh-root .hh-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: var(--hh-surface);
+  border-bottom: 1.5px solid var(--hh-stroke);
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ashare-hh-root .hh-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ashare-hh-root .hh-logo-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--hh-button);
+  border: 1.5px solid var(--hh-stroke);
+  box-shadow: 2px 2px 0 var(--hh-stroke);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--hh-button-text);
+  flex-shrink: 0;
+}
+
+.ashare-hh-root .hh-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ashare-hh-root .hh-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--hh-headline);
+  line-height: 1.2;
+}
+
+.ashare-hh-root .hh-engine-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--hh-muted);
+}
+
+.ashare-hh-root .hh-status-dot-wrap {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ashare-hh-root .hh-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--hh-stroke);
+  background: var(--hh-down);
+  position: relative;
+  z-index: 2;
+}
+
+.ashare-hh-root .hh-status-dot.is-online::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: var(--hh-down);
+  animation: hh-pulse-ring 2.5s var(--hh-ease-out) infinite;
+  z-index: 1;
+}
+
+.ashare-hh-root .hh-status-dot.is-warn {
+  background: var(--hh-button);
+}
+
+.ashare-hh-root .hh-status-dot.is-offline {
+  background: var(--hh-up);
+}
+
+/* Sliding Pill Tabs */
+.ashare-hh-root .hh-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: var(--hh-bg);
+  border: 1.5px solid var(--hh-stroke);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.ashare-hh-root .hh-tab-glider {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 999px;
+  background: var(--hh-button);
+  border: 1.5px solid var(--hh-stroke);
+  transition: transform 240ms var(--hh-ease-out), width 240ms var(--hh-ease-out);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ashare-hh-root .hh-tab-btn {
+  position: relative;
+  z-index: 2;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--hh-paragraph);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: color var(--hh-dur-fast) ease;
+}
+
+.ashare-hh-root .hh-tab-btn[aria-selected="true"] {
+  color: var(--hh-button-text);
+}
+
+.ashare-hh-root .hh-tab-btn:hover:not([aria-selected="true"]) {
+  color: var(--hh-headline);
+}
+
+/* Header Right Controls */
+.ashare-hh-root .hh-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ashare-hh-root .hh-date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--hh-surface-alt);
+  border: 1px solid var(--hh-stroke-soft);
+  color: var(--hh-headline);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ashare-hh-root .hh-theme-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: var(--hh-bg);
+  border: 1px solid var(--hh-stroke-soft);
+}
+
+.ashare-hh-root .hh-theme-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--hh-stroke);
+  cursor: pointer;
+  padding: 0;
+  transition: transform var(--hh-dur-fast) var(--hh-ease-snappy);
+}
+
+.ashare-hh-root .hh-theme-dot:hover {
+  transform: scale(1.18);
+}
+
+.ashare-hh-root .hh-theme-dot.is-active {
+  box-shadow: 0 0 0 2px var(--hh-surface), 0 0 0 3.5px var(--hh-stroke);
+}
+
+.ashare-hh-root .hh-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1.5px solid var(--hh-stroke);
+  background: var(--hh-surface);
+  color: var(--hh-headline);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ashare-hh-root .hh-btn-primary {
+  background: var(--hh-button);
+  color: var(--hh-button-text);
+}
+
+.ashare-hh-root .hh-btn.is-loading .hh-icon-refresh {
+  animation: hh-spin 780ms linear infinite;
+}
+
+/* ==========================================================================
+   Main Container & KPI Stat Strip (Module A)
+   ========================================================================== */
+.ashare-hh-root .hh-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ashare-hh-root .hh-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.ashare-hh-root .hh-kpi-card {
+  position: relative;
+  background: var(--hh-surface);
+  border: 1.5px solid var(--hh-stroke);
+  border-radius: 12px;
+  padding: 14px 16px 14px 18px;
+  box-shadow: 2px 2px 0 var(--hh-shadow-soft);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ashare-hh-root .hh-kpi-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--kpi-accent, var(--hh-button));
+}
+
+.ashare-hh-root .hh-kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hh-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ashare-hh-root .hh-kpi-value {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--hh-headline);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ashare-hh-root .hh-kpi-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hh-paragraph);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Section Headers */
+.ashare-hh-root .hh-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ashare-hh-root .hh-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ashare-hh-root .hh-section-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--hh-headline);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ashare-hh-root .hh-count-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--hh-surface-alt);
+  border: 1px solid var(--hh-stroke-soft);
+  color: var(--hh-headline);
+}
+
+/* ==========================================================================
+   Sector 3-Column Bento + Animated Mini Data Bars (Module B)
+   ========================================================================== */
+.ashare-hh-root .hh-sector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.ashare-hh-root .hh-card {
+  background: var(--hh-surface);
+  border: 1.5px solid var(--hh-stroke);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 2px 2px 0 var(--hh-shadow-soft);
+}
+
+.ashare-hh-root .hh-sector-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--hh-stroke-soft);
+}
+
+.ashare-hh-root .hh-sector-card-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--hh-headline);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ashare-hh-root .hh-sector-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.ashare-hh-root .hh-sector-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ashare-hh-root .hh-sector-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ashare-hh-root .hh-sector-name-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ashare-hh-root .hh-rank-num {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--hh-surface-alt);
+  border: 1px solid var(--hh-stroke-soft);
+  color: var(--hh-headline);
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ashare-hh-root .hh-sector-name {
+  font-weight: 700;
+  color: var(--hh-headline);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ashare-hh-root .hh-leader-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--hh-muted);
+  background: var(--hh-surface-alt);
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ashare-hh-root .hh-sector-val {
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ashare-hh-root .hh-val-up {
+  color: var(--hh-up);
+}
+
+.ashare-hh-root .hh-val-down {
+  color: var(--hh-down);
+}
+
+.ashare-hh-root .hh-bar-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--hh-surface-alt);
+  overflow: hidden;
+}
+
+.ashare-hh-root .hh-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: left center;
+  animation: hh-bar-grow var(--hh-dur-slow) var(--hh-ease-out) both;
+}
+
+.ashare-hh-root .hh-bar-fill.is-up {
+  background: var(--hh-up);
+}
+
+.ashare-hh-root .hh-bar-fill.is-down {
+  background: var(--hh-down);
+}
+
+.ashare-hh-root .hh-bar-fill.is-secondary {
+  background: var(--hh-secondary);
+}
+
+/* ==========================================================================
+   Filter & Sort Pill Bar (Module C)
+   ========================================================================== */
+.ashare-hh-root .hh-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--hh-surface);
+  border: 1.5px solid var(--hh-stroke);
+  border-radius: 12px;
+}
+
+.ashare-hh-root .hh-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ashare-hh-root .hh-filter-pill {
+  appearance: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--hh-stroke-soft);
+  background: var(--hh-bg);
+  color: var(--hh-paragraph);
+  cursor: pointer;
+  transition: all var(--hh-dur-fast) var(--hh-ease-snappy);
+}
+
+.ashare-hh-root .hh-filter-pill:hover {
+  border-color: var(--hh-stroke);
+  color: var(--hh-headline);
+}
+
+.ashare-hh-root .hh-filter-pill.is-active {
+  background: var(--hh-headline);
+  border-color: var(--hh-headline);
+  color: var(--hh-surface);
+}
+
+.ashare-hh-root .hh-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ashare-hh-root .hh-search-input {
+  appearance: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--hh-stroke-soft);
+  background: var(--hh-bg);
+  color: var(--hh-headline);
+  width: 150px;
+  outline: none;
+  transition: border-color var(--hh-dur-fast) ease, width var(--hh-dur-base) var(--hh-ease-out);
+}
+
+.ashare-hh-root .hh-search-input:focus {
+  border-color: var(--hh-stroke);
+  background: var(--hh-surface);
+  width: 185px;
+}
+
+.ashare-hh-root .hh-sort-select {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1.5px solid var(--hh-stroke-soft);
+  background: var(--hh-bg);
+  color: var(--hh-headline);
+  cursor: pointer;
+  outline: none;
+}
+
+/* ==========================================================================
+   Top 10 Quantitative Stock Cards + Accordion (Module D)
+   ========================================================================== */
+.ashare-hh-root .hh-stock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 16px;
+}
+
+.ashare-hh-root .hh-stock-card {
+  background: var(--hh-surface);
+  border: 1.5px solid var(--hh-stroke);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 2px 2px 0 var(--hh-shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ashare-hh-root .hh-stock-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ashare-hh-root .hh-stock-ident {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ashare-hh-root .hh-stock-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--hh-headline);
+  line-height: 1.2;
+}
+
+.ashare-hh-root .hh-code-copy {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--hh-stroke-soft);
+  background: var(--hh-surface-alt);
+  color: var(--hh-headline);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--hh-dur-fast) ease;
+}
+
+.ashare-hh-root .hh-code-copy:hover {
+  border-color: var(--hh-stroke);
+  background: var(--hh-bg);
+}
+
+.ashare-hh-root .hh-code-copy.is-copied {
+  background: var(--hh-down-bg);
+  border-color: var(--hh-down-border);
+  color: var(--hh-down);
+}
+
+.ashare-hh-root .hh-pattern-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.ashare-hh-root .hh-pattern-pill.is-trend {
+  background: var(--hh-up-bg);
+  color: var(--hh-up);
+  border-color: var(--hh-up-border);
+}
+
+.ashare-hh-root .hh-pattern-pill.is-rebound {
+  background: var(--hh-info-bg);
+  color: var(--hh-info);
+  border-color: var(--hh-info-border);
+}
+
+.ashare-hh-root .hh-pattern-pill.is-other {
+  background: var(--hh-surface-alt);
+  color: var(--hh-headline);
+  border-color: var(--hh-stroke-soft);
+}
+
+.ashare-hh-root .hh-score-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 46px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  background: var(--hh-button);
+  border: 1.5px solid var(--hh-stroke);
+  color: var(--hh-button-text);
+  line-height: 1.1;
+  flex-shrink: 0;
+}
+
+.ashare-hh-root .hh-score-val {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.ashare-hh-root .hh-score-lbl {
+  font-size: 9.5px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+/* Stock Metrics Strip */
+.ashare-hh-root .hh-metrics-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ashare-hh-root .hh-metric-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: var(--hh-surface-alt);
+  color: var(--hh-paragraph);
+  font-size: 12px;
+  font-weight: 600;
+  max-width: 100%;
+}
+
+.ashare-hh-root .hh-metric-chip strong {
+  color: var(--hh-headline);
+  font-weight: 700;
+}
+
+.ashare-hh-root .hh-metric-chip.is-warn {
+  background: var(--hh-warn-bg);
+  color: var(--hh-warn);
+  border: 1px solid var(--hh-warn-border);
+}
+
+.ashare-hh-root .hh-metric-chip.is-warn strong {
+  color: var(--hh-warn);
+}
+
+.ashare-hh-root .hh-metric-chip.is-up strong {
+  color: var(--hh-up);
+}
+
+.ashare-hh-root .hh-metric-chip.is-down strong {
+  color: var(--hh-down);
+}
+
+/* AI Reason Reading Box & Smooth Grid Accordion */
+.ashare-hh-root .hh-reason-box {
+  background: var(--hh-surface-alt);
+  border: 1px solid var(--hh-stroke-soft);
+  border-left: 3.5px solid var(--hh-stroke);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ashare-hh-root .hh-reason-box.has-conflict {
+  border-left-color: var(--hh-warn);
+}
+
+.ashare-hh-root .hh-reason-preview {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.62;
+  color: var(--hh-paragraph);
+  word-break: break-word;
+}
+
+.ashare-hh-root .hh-reason-preview.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ashare-hh-root .hh-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--hh-dur-base) var(--hh-ease-out);
+}
+
+.ashare-hh-root .hh-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.ashare-hh-root .hh-collapse > .hh-collapse-inner {
+  overflow: hidden;
+}
+
+.ashare-hh-root .hh-reason-extra {
+  padding-top: 6px;
+  margin-top: 4px;
+  border-top: 1px dashed var(--hh-stroke-soft);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--hh-paragraph);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ashare-hh-root .hh-accordion-btn {
+  appearance: none;
+  align-self: flex-start;
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--hh-headline);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ashare-hh-root .hh-accordion-btn:hover {
+  text-decoration: underline;
+}
+
+.ashare-hh-root .hh-chevron {
+  transition: transform var(--hh-dur-fast) var(--hh-ease-out);
+}
+
+.ashare-hh-root .hh-accordion-btn[aria-expanded="true"] .hh-chevron {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   Tab 1: Intraday Monitor
+   ========================================================================== */
+.ashare-hh-root .hh-table-wrap {
+  background: var(--hh-surface);
+  border: 1.5px solid var(--hh-stroke);
+  border-radius: 12px;
+  overflow-x: auto;
+  box-shadow: 2px 2px 0 var(--hh-shadow-soft);
+}
+
+.ashare-hh-root .hh-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ashare-hh-root .hh-table th {
+  text-align: left;
+  padding: 10px 14px;
+  background: var(--hh-surface-alt);
+  color: var(--hh-headline);
+  font-size: 12px;
+  font-weight: 800;
+  border-bottom: 1.5px solid var(--hh-stroke);
+  white-space: nowrap;
+}
+
+.ashare-hh-root .hh-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--hh-stroke-soft);
+  color: var(--hh-paragraph);
+  vertical-align: middle;
+}
+
+.ashare-hh-root .hh-table tr:last-child td {
+  border-bottom: none;
+}
+
+.ashare-hh-root .hh-table tbody tr:hover td {
+  background: var(--hh-bg);
+}
+
+.ashare-hh-root .hh-change-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ashare-hh-root .hh-change-badge.is-up {
+  background: var(--hh-up-bg);
+  color: var(--hh-up);
+}
+
+.ashare-hh-root .hh-change-badge.is-down {
+  background: var(--hh-down-bg);
+  color: var(--hh-down);
+}
+
+/* ==========================================================================
+   Tab 3: 15-Day Evolution (Heatmap + Date Track)
+   ========================================================================== */
+.ashare-hh-root .hh-evo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.ashare-hh-root .hh-heat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ashare-hh-root .hh-heat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ashare-hh-root .hh-heat-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ashare-hh-root .hh-heat-name {
+  font-weight: 700;
+  color: var(--hh-headline);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ashare-hh-root .hh-heat-squares {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.ashare-hh-root .hh-heat-sq {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--hh-surface-alt);
+  border: 1px solid var(--hh-stroke-soft);
+  transition: transform var(--hh-dur-fast) ease;
+}
+
+.ashare-hh-root .hh-heat-sq.is-hit {
+  background: var(--hh-up);
+  border-color: var(--hh-stroke);
+}
+
+.ashare-hh-root .hh-heat-sq.is-hit-top {
+  background: var(--hh-button);
+  border-color: var(--hh-stroke);
+}
+
+.ashare-hh-root .hh-heat-sq:hover {
+  transform: scale(1.28);
+}
+
+.ashare-hh-root .hh-repeat-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ashare-hh-root .hh-repeat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--hh-bg);
+  border: 1.5px solid var(--hh-stroke);
+  cursor: pointer;
+}
+
+.ashare-hh-root .hh-repeat-count {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--hh-secondary);
+  border: 1px solid var(--hh-stroke);
+  color: var(--hh-headline);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Horizontal Date Capsule Track */
+.ashare-hh-root .hh-date-track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 8px;
+  scrollbar-width: thin;
+}
+
+.ashare-hh-root .hh-date-pill {
+  appearance: none;
+  flex-shrink: 0;
+  font-family: var(--hh-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--hh-stroke);
+  background: var(--hh-surface);
+  color: var(--hh-headline);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ashare-hh-root .hh-date-pill.is-active {
+  background: var(--hh-button);
+  color: var(--hh-button-text);
+  box-shadow: 2.5px 2.5px 0 var(--hh-stroke);
+}
+
+/* ==========================================================================
+   Empty State & Loading Skeleton (Module F)
+   ========================================================================== */
+.ashare-hh-root .hh-empty {
+  background: var(--hh-surface);
+  border: 1.5px dashed var(--hh-stroke-soft);
+  border-radius: 14px;
+  padding: 36px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.ashare-hh-root .hh-empty-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--hh-surface-alt);
+  border: 1.5px solid var(--hh-stroke);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--hh-headline);
+}
+
+.ashare-hh-root .hh-empty-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--hh-headline);
+}
+
+.ashare-hh-root .hh-empty-desc {
+  margin: 0;
+  max-width: 420px;
+  font-size: 13px;
+  color: var(--hh-muted);
+}
+
+.ashare-hh-root .hh-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.ashare-hh-root .hh-skeleton-card {
+  background: var(--hh-surface);
+  border: 1.5px solid var(--hh-stroke-soft);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ashare-hh-root .hh-skeleton-line {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--hh-surface-alt);
+  animation: hh-shimmer 1.35s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Non-blocking Toast Notification (Module E)
+   ========================================================================== */
+.ashare-hh-root .hh-toast-stack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ashare-hh-root .hh-toast {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--hh-surface);
+  border: 1.5px solid var(--hh-stroke);
+  box-shadow: 3px 3px 0 var(--hh-stroke);
+  color: var(--hh-headline);
+  font-size: 12.5px;
+  font-weight: 700;
+  animation: hh-toast-in 200ms var(--hh-ease-out) both;
+}
+
+.ashare-hh-root .hh-toast-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--hh-stroke);
+  background: var(--hh-down);
+  flex-shrink: 0;
+}
+
+.ashare-hh-root .hh-toast.is-warn .hh-toast-dot {
+  background: var(--hh-button);
+}
+
+.ashare-hh-root .hh-toast.is-error .hh-toast-dot {
+  background: var(--hh-up);
+}
+
+/* ==========================================================================
+   Responsive & Reduced Motion Fallback
+   ========================================================================== */
+@media (max-width: 680px) {
+  .ashare-hh-root .hh-header {
+    padding: 10px 14px;
+  }
+  .ashare-hh-root .hh-main {
+    padding: 14px;
+  }
+  .ashare-hh-root .hh-stock-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ashare-hh-root *,
+  .ashare-hh-root *::before,
+  .ashare-hh-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
