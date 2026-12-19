@@ -1,0 +1,23 @@
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node
+node_modules/
+npm-debug.log*
+*.tgz
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Runtime SQLite database & logs
+py_engine/storage/*.db
+py_engine/storage/*.db-journal
+py_engine/storage/*.db-wal
+*.log

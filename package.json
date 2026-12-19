@@ -1,0 +1,43 @@
+{
+  "name": "dsh-ashare-review",
+  "version": "0.1.0",
+  "description": "A股超短线盘中聚焦与盘后15日复盘插件（DeepSeek Harness）",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "src/host.js",
+  "exports": {
+    ".": "./src/host.js",
+    "./client": "./client/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "client",
+    "prompts",
+    "py_engine",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "setup:py": "pip install -r py_engine/requirements.txt",
+    "check": "node --check src/host.js && node --check src/local/py-bridge.js && node --check src/tools/ashare-tools.js && node --check client/client.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Guo-TH/dsh-ashare-review.git"
+  },
+  "homepage": "https://github.com/Guo-TH/dsh-ashare-review",
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": ["slots"],
+      "external": ["react"]
+    }
+  },
+  "keywords": ["deepseek-harness", "dsh-plugin", "a-share", "quant"],
+  "engines": { "node": ">=22.13.0" }
+}
