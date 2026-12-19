@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 sys.path.insert(0, str(Path(__file__).parent))
 from fetcher import AShareFetcher
-from indicators import analyze_intraday_ticks, scan_kline_patterns
+from indicators import analyze_intraday_ticks, get_latest_trade_date, scan_kline_patterns
 
 app = FastAPI(title="DSH A-Share Review Engine")
 
@@ -121,7 +121,10 @@ def run_postmarket_review(
     save_db: bool = True,
 ):
     """盘后全量复盘：全板块正负前5入库 + 人气前1000量化初筛(->40)供 DeepSeek 终选 Top10"""
-    trade_date = datetime.now().strftime("%Y-%m-%d")
+    pool = fetcher.get_active_pool(target_size=pool_size, allow_kc=allow_kc, allow_bj=allow_bj)
+    pattern_res = scan_kline_patterns(pool, max_per_pattern=10)
+    # 交易日取实际最新 K 线日期（周末/节假日跑也不会写成系统当天）
+    trade_date = pattern_res.get("latest_trade_date") or get_latest_trade_date() or datetime.now().strftime("%Y-%m-%d")
     sectors = fetcher.get_sector_fund_flow()
 
     if save_db:
@@ -139,9 +142,6 @@ def run_postmarket_review(
         conn.commit()
         conn.close()
 
-    pool = fetcher.get_active_pool(target_size=pool_size, allow_kc=allow_kc, allow_bj=allow_bj)
-    pattern_res = scan_kline_patterns(pool, max_per_pattern=10)
-
     # 给初筛出的 <=40 只附加上主营业务前 2 项（命中缓存零耗时）
     for c in pattern_res.get("candidates", []):
         c["main_business"] = fetcher.get_business_ratio(c["code"])[:2]
@@ -156,9 +156,14 @@ def run_postmarket_review(
 @app.post("/api/postmarket/save_top10")
 def save_top10(req: SaveTop10Request):
     """保存 DeepSeek 终选出的当日 Top 10 形态股到 SQLite"""
-    trade_date = req.trade_date or datetime.now().strftime("%Y-%m-%d")
     conn = get_conn()
     cur = conn.cursor()
+    trade_date = req.trade_date
+    if not trade_date:
+        # 缺省取本地最新已入库的交易日，没有存档再查大盘最新 K 线
+        cur.execute("SELECT MAX(trade_date) FROM daily_sector_flow")
+        row = cur.fetchone()
+        trade_date = (row[0] if row else None) or get_latest_trade_date() or datetime.now().strftime("%Y-%m-%d")
     cur.execute("DELETE FROM daily_top10_picks WHERE trade_date = ?", (trade_date,))
     for p in req.picks:
         cur.execute(

@@ -217,6 +217,25 @@ def _classify_kline(df: pd.DataFrame) -> Optional[Dict[str, Any]]:
     return None
 
 
+def get_latest_trade_date() -> Optional[str]:
+    """用上证指数最新一根日 K 的日期作为实际最新交易日（不依赖系统日期，周末/节假日不会错位）"""
+    lg = bs.login()
+    if lg.error_code != "0":
+        return None
+    try:
+        end_date = datetime.now().strftime("%Y-%m-%d")
+        start_date = (datetime.now() - timedelta(days=20)).strftime("%Y-%m-%d")
+        rs = bs.query_history_k_data_plus(
+            "sh.000001", "date", start_date=start_date, end_date=end_date, frequency="d", adjustflag="3"
+        )
+        last = None
+        while rs.error_code == "0" and rs.next():
+            last = rs.get_row_data()[0]
+        return last
+    finally:
+        bs.logout()
+
+
 def scan_kline_patterns(pool: List[Dict[str, Any]], max_per_pattern: int = 10) -> Dict[str, Any]:
     """
     盘后对活跃池（最多 1000 只）用 Baostock 拉取近 60 个交易日 K 线，
@@ -237,6 +256,7 @@ def scan_kline_patterns(pool: List[Dict[str, Any]], max_per_pattern: int = 10) -
         return {"ok": False, "error": f"baostock login failed: {lg.error_msg}", "candidates": []}
 
     scanned = 0
+    latest_trade_date: Optional[str] = None
     try:
         for item in pool:
             bs_code = _to_bs_code(item["code"])
@@ -255,6 +275,10 @@ def scan_kline_patterns(pool: List[Dict[str, Any]], max_per_pattern: int = 10) -
                 rows.append(rs.get_row_data())
             if len(rows) < 30:
                 continue
+
+            d = str(rows[-1][0])
+            if d and (latest_trade_date is None or d > latest_trade_date):
+                latest_trade_date = d
 
             scanned += 1
             kdf = pd.DataFrame(rows, columns=rs.fields)
@@ -285,8 +309,12 @@ def scan_kline_patterns(pool: List[Dict[str, Any]], max_per_pattern: int = 10) -
         counts[p_name] = len(top_items)
         selected.extend(top_items)
 
+    if latest_trade_date is None:
+        latest_trade_date = get_latest_trade_date()
+
     return {
         "ok": True,
+        "latest_trade_date": latest_trade_date,
         "scanned_count": scanned,
         "pattern_counts": counts,
         "candidates": selected,

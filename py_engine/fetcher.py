@@ -319,7 +319,7 @@ class AShareFetcher:
             prefix = "SH" if code.startswith("6") else "SZ"
             df = ak.stock_zygc_em(symbol=f"{prefix}{code}")
             latest_date = str(df["报告日期"].iloc[0])
-            latest_df = df[df["报告日期"] == latest_date]
+            latest_df = df[df["报告日期"].astype(str) == latest_date]
             items = []
             for _, r in latest_df.iterrows():
                 ratio = parse_pct(r.get("收入比例"))
